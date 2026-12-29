@@ -1,0 +1,6 @@
+# A release must be a week old (in minutes) before pnpm resolves to it: most malicious releases are pulled within days.
+minimumReleaseAge: 10080
+onlyBuiltDependencies:
+  - esbuild
+  - workerd
+  - sharp

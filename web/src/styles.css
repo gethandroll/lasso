@@ -1,0 +1,578 @@
+/* The agreed look (docs/design/mockups.html): warm paper and ink, serif titles, strong 1.5px lines, square corners, no shadows,
+   semantic color rails and tinted fills, a state always a word in a square tag. pnpm check:look holds the variables, corners and shadows. */
+:root {
+  --paper: #faf6ef;
+  --card: #fff;
+  --ink: #2a2521;
+  --mute: #857c72;
+  --soft: #b9b0a4;
+  --line: #2a2521;
+  --sun: #ffd65c;
+  --sunbg: #fff1c2;
+  --leaf: #2f9e6e;
+  --leafbg: #e1f3ea;
+  --clay: #cf6247;
+  --claybg: #fbe6df;
+  --sky: #3f6fd9;
+  --skybg: #e4eefc;
+  --plum: #7a4fa3;
+  --plumbg: #f0e8f8;
+  /* The chosen tab and the main button; then words on it or on a state's colour, and on yellow. */
+  --fill: #2a2521;
+  --on-fill: #fff;
+  --on-sun: #2a2521;
+  --on-sun-mute: #857c72;
+  /* Words on a state's tint. */
+  --on-leafbg: #1c6b49;
+  --on-skybg: #214ea8;
+  --on-plumbg: #5b3680;
+  /* What the app says after an act, the screen behind a sheet, and what lies under a picture that is clear in places. */
+  --bar: #2a2521;
+  --on-bar: #fff;
+  --dim: rgba(42, 37, 33, 0.45);
+  --mat: transparent;
+  --serif: ui-serif, 'New York', Georgia, serif;
+  --column: 600px;
+  --tabs: 56px;
+  color-scheme: light dark;
+}
+/* The same look at night: warm brown paper, cream ink, the same rules drawn in a quieter line. Every colour above has its own here. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #1c1814;
+    --card: #27211b;
+    --ink: #f3eadc;
+    --mute: #b8ac9b;
+    --soft: #71675b;
+    --line: #978a79;
+    --sun: #f2c84b;
+    --sunbg: #43361a;
+    --leaf: #55b98a;
+    --leafbg: #1f3a2d;
+    --clay: #e88a6c;
+    --claybg: #4a2a20;
+    --sky: #93b4f7;
+    --skybg: #26334d;
+    --plum: #c3a3e8;
+    --plumbg: #3a2d49;
+    --fill: #d9cdb9;
+    --on-fill: #1f1914;
+    --on-sun: #1f1914;
+    --on-sun-mute: #4d4027;
+    --on-leafbg: #9ddcbc;
+    --on-skybg: #bcd0fb;
+    --on-plumbg: #dcc6f5;
+    --bar: #4a3f34;
+    --on-bar: #f3eadc;
+    --dim: rgba(8, 6, 4, 0.65);
+    --mat: #d8cdbd;
+  }
+}
+
+* {
+  box-sizing: border-box;
+  border-radius: 0;
+}
+html {
+  background: var(--paper);
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    15px/1.38 system-ui,
+    -apple-system,
+    'Helvetica Neue',
+    Arial,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+:focus-visible {
+  outline: 2px solid var(--sky);
+  outline-offset: 2px;
+}
+
+/* The shell: one column, centred on a wide screen, the tabs fixed at the foot. */
+main {
+  max-width: var(--column);
+  margin: 0 auto;
+  min-height: 100vh;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) calc(var(--tabs) + env(safe-area-inset-bottom) + 28px) env(safe-area-inset-left);
+}
+.tabs {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  max-width: var(--column);
+  margin: 0 auto;
+  background: var(--paper);
+  border-top: 2px solid var(--line);
+  padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+.tabs a {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: var(--tabs);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--mute);
+}
+.tabs a + a {
+  border-left: 1px solid var(--line);
+}
+.tabs a[aria-current='page'] {
+  background: var(--fill);
+  color: var(--on-fill);
+}
+.tabs a[aria-current='page'] .cnt {
+  border-color: var(--sun);
+}
+
+/* Type */
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+.hd {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  padding: 20px 18px 10px;
+  border-bottom: 3px solid var(--line);
+}
+.hd > :first-child {
+  min-width: 0;
+}
+.hd h1 {
+  font: 700 28px/1.1 var(--serif);
+  letter-spacing: -0.01em;
+}
+.hd p {
+  margin: 3px 0 0;
+  font-size: 13px;
+  color: var(--mute);
+}
+.hd .act {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+.hd .act .meta {
+  font-size: 12.5px;
+  color: var(--mute);
+}
+.hd > .btn {
+  margin-left: auto;
+}
+main:focus,
+.sheet:focus,
+main h2:focus {
+  outline: none;
+}
+main h2 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin: 16px 18px 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+main h2 span:last-child:not(:first-child) {
+  font-weight: 400;
+  color: var(--mute);
+}
+.note {
+  margin: 0;
+  padding: 28px 18px;
+  font: 18px/1.3 var(--serif);
+  color: var(--mute);
+}
+.note .btn {
+  display: flex;
+  margin-top: 12px;
+}
+
+/* What to do with a stuck plan, on Now and on its page. */
+.unstick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.unstick button {
+  flex: 1 1 auto;
+}
+
+/* Buttons: square, ruled, 44px high. `.on` and aria-pressed mark the chosen one, `.primary` the main action. */
+button,
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.15;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+button:disabled {
+  color: var(--soft);
+  border-color: var(--soft);
+  cursor: default;
+}
+button.primary,
+.btn.primary,
+button.on,
+button[aria-pressed='true'] {
+  background: var(--fill);
+  border-color: var(--fill);
+  color: var(--on-fill);
+}
+/* The agent's pick among buttons: a bold yellow underline + warm tint. */
+button.rec,
+.btn.rec {
+  border-bottom: 5px solid var(--sun);
+  background: var(--sunbg);
+}
+.btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 12px 0;
+}
+.btns > * {
+  flex: 1;
+}
+
+.grp .swipe-row {
+  background: var(--card);
+}
+.grp > .swipe:last-child .row {
+  border-bottom: 0;
+}
+
+/* Tags: a state, stage, landing, or score as a word in a square tag. */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 6px;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: var(--mute);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.tag.sun {
+  background: var(--sun);
+  border-color: var(--line);
+  color: var(--on-sun);
+}
+.tag.leaf {
+  background: var(--leafbg);
+  border-color: var(--leaf);
+  color: var(--on-leafbg);
+}
+.tag.clay {
+  background: var(--clay);
+  border-color: var(--clay);
+  color: var(--on-fill);
+}
+.tag.sky {
+  background: var(--skybg);
+  border-color: var(--sky);
+  color: var(--on-skybg);
+}
+.tag.plum {
+  background: var(--plumbg);
+  border-color: var(--plum);
+  color: var(--on-plumbg);
+}
+.tag.ink {
+  background: var(--fill);
+  border-color: var(--fill);
+  color: var(--on-fill);
+}
+.cnt {
+  display: inline-block;
+  padding: 1px 6px;
+  border: 1px solid var(--line);
+  background: var(--sun);
+  color: var(--on-sun);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* Read by a screen reader, not seen. */
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Grouped lists of ruled rows with semantic left accent rails. */
+.grp {
+  margin: 0 12px;
+  background: var(--card);
+  border: 1.5px solid var(--line);
+}
+.grp > :last-child {
+  border-bottom: 0;
+}
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 10px;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.row.rail-sun,
+.it.rail-sun {
+  border-left: 4px solid var(--sun);
+}
+.row.rail-leaf,
+.it.rail-leaf {
+  border-left: 4px solid var(--leaf);
+}
+.row.rail-sky,
+.it.rail-sky {
+  border-left: 4px solid var(--sky);
+}
+.row.rail-plum,
+.it.rail-plum {
+  border-left: 4px solid var(--plum);
+}
+.row.rail-clay,
+.it.rail-clay {
+  border-left: 4px solid var(--clay);
+}
+.row.rail-ink,
+.it.rail-ink {
+  border-left: 4px solid var(--ink);
+}
+.row.rail-soft,
+.it.rail-soft {
+  border-left: 4px solid var(--soft);
+}
+.row .title {
+  grid-column: 1;
+  font: 600 16px/1.25 var(--serif);
+  overflow-wrap: anywhere;
+}
+.row .sub {
+  grid-column: 1;
+  font-size: 12px;
+  color: var(--mute);
+  margin-top: 2px;
+}
+.row .right {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--mute);
+  text-align: right;
+}
+.row .right .meta {
+  white-space: nowrap;
+}
+.row .badges {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin-top: 3px;
+}
+/* Where a plan stands, or what a decision leads to: the words the row is read for, in ink beside the grey of the rest. */
+.row .stands,
+.row .leads {
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.row .leads {
+  display: block;
+  margin-top: 2px;
+}
+a.row:active {
+  background: var(--sunbg);
+}
+
+/* A sheet over the screen, with a dimmed screen behind it. */
+.dim {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: var(--dim);
+}
+.sheet {
+  width: 100%;
+  max-width: var(--column);
+  max-height: 92vh;
+  overflow-y: auto;
+  background: var(--paper);
+  border-top: 2px solid var(--line);
+  padding: 0 calc(16px + env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left));
+}
+.sheet > header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  background: var(--paper);
+  border-bottom: 1px solid var(--soft);
+  margin-bottom: 6px;
+}
+.sheet h2 {
+  display: block;
+  margin: 0;
+  font: 600 20px/1.2 var(--serif);
+}
+.sheet h3 {
+  margin: 14px 0 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--mute);
+}
+.pick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.pick button {
+  min-height: 38px;
+  padding: 0 10px;
+  font-weight: 600;
+  font-size: 12.5px;
+}
+.pick button[aria-pressed='true'] {
+  background: var(--sun);
+  border-color: var(--line);
+  color: var(--on-sun);
+}
+.sheet .foot {
+  display: flex;
+  gap: 8px;
+  margin-top: 18px;
+}
+.sheet .foot > * {
+  flex: 1;
+}
+.sheet form {
+  display: grid;
+  gap: 12px;
+  padding-top: 4px;
+}
+label {
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--mute);
+}
+input,
+select,
+textarea {
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.3;
+  -webkit-appearance: none;
+  appearance: none;
+}
+textarea {
+  min-height: 76px;
+  resize: vertical;
+}
+/* The browser's own grey is too faint on the dark card. */
+@media (prefers-color-scheme: dark) {
+  ::placeholder {
+    color: var(--mute);
+    opacity: 1;
+  }
+}
+.error {
+  margin: 0;
+  padding: 8px 10px;
+  border: 1.5px solid var(--clay);
+  background: var(--claybg);
+  font-size: 13px;
+}
+
+/* Pictures & document attachments: square tiles opening in-app viewer/lightbox. */
+.thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 12px;
+}
+.thumb {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  padding: 0;
+  overflow: hidden;
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  color: var(--ink);
+  font-size: 10.5px;
+  line-height: 1.2;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: var(--mat);
+  color-scheme: light;
+}
+.thumb span {
+  padding: 4px;
+  font-weight: 600;
+}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "lasso": {
+      "command": "python3",
+      "args": ["-E", "${CLAUDE_PLUGIN_ROOT}/scripts/lasso_channel.py"]
+    }
+  }
+}

@@ -1,0 +1,39 @@
+name: A fault
+description: Something does not work as it says
+body:
+  - type: markdown
+    attributes:
+      value: Issues are public. Take out tokens, addresses and anything of yours that you would not want read.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected and what happened instead. The smallest plan or command that shows it helps most.
+    validations:
+      required: true
+  - type: textarea
+    id: error
+    attributes:
+      label: The exact text of any error
+      render: text
+  - type: dropdown
+    id: part
+    attributes:
+      label: Where
+      options:
+        - The plugin, with agents in cloud sessions
+        - The plugin, with agents on my computer
+        - The plugin, with agents on Cloudflare
+        - The lab
+        - The inbox
+        - The documents
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version and system
+      description: The plugin's version, from `claude plugin list`, or the commit, and your system.
+      placeholder: lasso 0.30.0, macOS 26
+    validations:
+      required: true

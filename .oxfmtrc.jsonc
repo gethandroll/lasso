@@ -1,0 +1,19 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 160,
+  "singleQuote": true,
+  "sortPackageJson": false,
+  // wrangler.jsonc is for each owner to fill in, however they lay it out.
+  "ignorePatterns": [
+    "wrangler.jsonc",
+    "lab",
+    "pnpm-lock.yaml",
+    "**/*.md",
+    "docs",
+    "web/public",
+    "dist",
+    ".wrangler",
+    "src/worker/env.d.ts",
+    ".claude/hooks/transcript_backup.json",
+  ],
+}

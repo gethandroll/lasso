@@ -1,0 +1,62 @@
+# The lab's image for a Linux machine that cannot build it: one flat file system,
+# kept as a release named by what the image is built from. On a pull request it is
+# only built. The public repository runs this file as well, so that the image a
+# stranger's lab downloads is built there, from what they can read, by that
+# repository's own token. No token of one repository reaches the other.
+name: rootfs
+on:
+  push:
+    branches: [main]
+    paths:
+      - lab/Dockerfile
+      - lab/relay/relay.mjs
+      - .github/workflows/rootfs.yml
+  pull_request:
+    paths:
+      - lab/Dockerfile
+      - lab/relay/relay.mjs
+      - .github/workflows/rootfs.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    if: github.event_name == 'pull_request'
+    runs-on: ${{ github.event.repository.private && 'blacksmith-2vcpu-ubuntu-2404' || 'ubuntu-24.04' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: docker build lab
+  rootfs:
+    if: github.event_name != 'pull_request'
+    permissions:
+      contents: write
+    # This needs Docker and x86_64, which both machines have.
+    runs-on: ${{ github.event.repository.private && 'blacksmith-2vcpu-ubuntu-2404' || 'ubuntu-24.04' }}
+    defaults:
+      run:
+        # Named, so that bash runs with pipefail: an export cut short is not published.
+        shell: bash
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # The hash is imageOf's, in lab/adapters/local/container.ts: the same files
+      # in the same order. `published` does not count a draft, which is what an
+      # upload that was cut off leaves behind.
+      - name: build and release
+        run: |
+          tag="rootfs-$(cat lab/Dockerfile lab/relay/relay.mjs | sha256sum | cut -c1-12)"
+          published() { gh api --silent "repos/$GITHUB_REPOSITORY/releases/tags/$tag"; }
+          if published; then echo "$tag is already released"; exit 0; fi
+          docker build --tag "$tag" lab
+          file="$RUNNER_TEMP/rootfs-x86_64.tar.gz"
+          docker export "$(docker create "$tag")" | gzip > "$file"
+          ls -lh "$file"
+          # Another run may have released the same image meanwhile. That one stands.
+          gh release create "$tag" "$file" --target "$GITHUB_SHA" --title "$tag" \
+            --notes "The lab's image for x86_64, flattened. Built from lab/Dockerfile and lab/relay/relay.mjs at $GITHUB_SHA." \
+            || published

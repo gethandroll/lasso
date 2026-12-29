@@ -1,0 +1,11 @@
+node_modules
+.wrangler
+.dev.vars*
+dist
+src/worker/env.d.ts
+.DS_Store
+# Local Claude Code files, but not the hook every session of this repo runs.
+.claude/*
+!.claude/settings.json
+!.claude/hooks/
+__pycache__/

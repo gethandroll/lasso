@@ -1,0 +1,40 @@
+{
+  "name": "@coflounder/lab",
+  "description": "Runs one swarm row: Pi's loop in a Durable Object, its tools in a Linux container that holds no model key",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "local": "node adapters/local/main.ts",
+    "check": "node scripts/check.mjs",
+    "release": "node scripts/release.mjs",
+    "typecheck": "tsc --noEmit",
+    "types": "wrangler types env.d.ts --include-runtime false",
+    "test": "vitest run"
+  },
+  "//": "Raising pi-claude-bridge raises Claude Code: check that a login whose plan it does not know is still named UNKNOWN_PLAN (adapters/local/subscription.ts).",
+  "dependencies": {
+    "@earendil-works/chord": "~1.8.0",
+    "@earendil-works/pi-ai": "~1.8.0",
+    "@earendil-works/pi-durable": "~1.8.0",
+    "@earendil-works/pi-env": "~1.8.0",
+    "@earendil-works/pi-schema": "~1.8.0",
+    "agents": "latest",
+    "html-to-text": "^10.0.1",
+    "htmlparser2": "^10.1.0",
+    "ipaddr.js": "^2.5.0",
+    "pi-claude-bridge": "~0.13.2",
+    "robots-parser": "^3.1.2",
+    "tsx": "^4.23.15",
+    "undici": "^8.12.4"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "latest",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@types/html-to-text": "^9.0.4",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.11",
+    "wrangler": "^4.171.0"
+  }
+}

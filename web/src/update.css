@@ -1,0 +1,20 @@
+/* The "Update available" bar: a ruled line fixed just above the tabs. */
+.update {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--tabs) + env(safe-area-inset-bottom) + 2px);
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: var(--column);
+  margin: 0 auto;
+  padding: 8px 14px;
+  background: var(--sunbg);
+  border-top: 1.5px solid var(--line);
+  border-bottom: 1.5px solid var(--line);
+  font-size: 14px;
+  font-weight: 600;
+}

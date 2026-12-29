@@ -1,0 +1,12 @@
+{
+  "name": "lasso",
+  "owner": { "name": "Coflounder" },
+  "description": "One plugin: lasso, which runs swarms of coding agents.",
+  "plugins": [
+    {
+      "name": "lasso",
+      "source": "./plugin",
+      "description": "Runs a swarm of coding agents through one cycle: plan, build, review, merge."
+    }
+  ]
+}

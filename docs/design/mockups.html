@@ -1,0 +1,257 @@
+<!doctype html><meta charset="utf-8"><title>Lasso mockups</title>
+<style>
+:root{--paper:#faf6ef;--card:#fff;--ink:#2a2521;--mute:#857c72;--soft:#b9b0a4;--line:#ece5da;--sun:#ffd65c;--sunbg:#fff1c2;--leaf:#2f9e6e;--leafbg:#e1f3ea;--clay:#cf6247;--claybg:#fbe6df;--sky:#3f6fd9;--skybg:#e4eefc;--plum:#7a4fa3;--plumbg:#f0e8f8}
+*{box-sizing:border-box}body{margin:0;background:#eee6d8;font:14px/1.3 -apple-system,"Helvetica Neue",Arial,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+.sheet{display:flex;flex-wrap:wrap;gap:30px;padding:30px;width:1290px}
+.phone{width:390px;height:844px;background:var(--paper);border-radius:6px;overflow:hidden;position:relative;display:flex;flex-direction:column;border:2px solid var(--ink)}
+.body{flex:1;overflow:hidden;padding-bottom:62px}
+.cap{font-size:12.5px;color:#6f665c;width:390px;margin-top:10px;line-height:1.4}.cap b{color:var(--ink)}
+.ser{font-family:ui-serif,"New York",Georgia,serif}
+.hd{padding:20px 18px 4px;display:flex;align-items:flex-end}
+.hd h1{margin:0;font:600 28px/1.1 ui-serif,"New York",Georgia,serif;letter-spacing:-.01em}.hd p{margin:3px 0 0;font-size:13px;color:var(--mute)}
+.plus{margin-left:auto;height:32px;padding:0 13px;border-radius:0;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:600}
+.back{padding:16px 18px 0;font-size:13.5px;color:var(--sky);display:flex}.back span{margin-left:auto;color:var(--mute)}
+.views{display:flex;gap:4px;padding:10px 14px 0}
+.v{font-size:12.5px;font-weight:600;padding:5px 10px;border-radius:0;color:var(--mute);white-space:nowrap}.v.on{background:var(--ink);color:#fff}.v i{font-style:normal;opacity:.6;margin-left:4px;font-weight:500}
+.ctl{display:flex;gap:14px;padding:9px 18px 0;font-size:12.5px;color:var(--mute)}.ctl b{color:var(--ink);font-weight:600}.ctl .set b{background:var(--sunbg);border-radius:0;padding:0 4px}
+h2{font-size:12.5px;font-weight:600;color:var(--mute);margin:14px 18px 6px;display:flex;justify-content:space-between}h2 span:last-child{font-weight:400}
+.grp{margin:0 12px;background:var(--card);border-radius:0}
+.row{padding:9px 12px;border-bottom:1px solid var(--line)}.row:last-child{border:0}
+.rt{display:flex;align-items:baseline;gap:7px}.rt b{font-size:14.5px;font-weight:600}.rt span{font-size:12px;color:var(--mute)}
+.pill{margin-left:auto;font-style:normal;font-size:11.5px;font-weight:600;border-radius:0;padding:2px 8px;white-space:nowrap;background:#f1ece3;color:var(--mute)}
+.pill.you{background:var(--sunbg);color:#5c4600}.pill.go{background:var(--leafbg);color:#1f7350}.pill.stall{background:var(--claybg);color:#a2452f}
+.trk{display:flex;gap:3px;margin-top:7px;align-items:center}
+.trk u{height:5px;flex:1;background:var(--line);border-radius:0;text-decoration:none}.trk u.d{background:var(--leaf)}.trk u.y{background:var(--sun)}.trk u.g{background:repeating-linear-gradient(90deg,var(--leaf) 0 5px,#9fd3bb 5px 10px)}.trk u.s{background:var(--clay)}
+.trk span{font-size:11.5px;color:var(--mute);margin-left:8px;white-space:nowrap;width:118px;text-align:right}
+.ln{padding:8px 12px;border-bottom:1px solid var(--line);display:flex;gap:7px;align-items:baseline}.ln:last-child{border:0}.ln b{font-size:14px;font-weight:600}.ln span{font-size:12px;color:var(--mute)}.ln .r{margin-left:auto;white-space:nowrap}
+.more{color:var(--sky)!important}
+.tabs{position:absolute;left:0;right:0;bottom:0;height:56px;background:#fffdf9;border-top:1px solid var(--line);display:flex}
+.tabs span{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;font-size:13.5px;font-weight:600;color:var(--soft)}.tabs .on{color:var(--ink)}
+.cnt{background:var(--sun);color:var(--ink);border-radius:0;font-size:11px;font-weight:700;padding:1px 6px}
+.it{padding:10px 12px;border-bottom:1px solid var(--line)}.it:last-child{border:0}
+.lab{font-size:12px;color:var(--mute);display:flex;gap:6px;align-items:center}.lab b{color:var(--ink);font-weight:600}.lab .m{margin-left:auto}.lab .clip{font-size:11.5px}
+.q{font-size:14.5px;font-weight:600;margin-top:2px}
+.btns{display:flex;gap:6px;margin-top:8px}
+.b{flex:1;text-align:center;padding:7px 8px;border:1px solid #ddd4c6;border-radius:0;font-size:13px;font-weight:600;white-space:nowrap;background:#fff;display:flex;align-items:center;justify-content:center;gap:6px}
+.b.a{background:var(--ink);border-color:var(--ink);color:#fff}.b.rec{border-color:var(--ink);box-shadow:inset 0 -3px 0 var(--sun)}
+.b .mini{width:26px;height:26px;border-radius:0;background:var(--paper);color:var(--mute);flex:none}.b .mini svg{width:100%;height:100%}
+.b.sm{flex:none;padding:7px 14px}
+.side{display:flex;align-items:center;gap:10px}.side>div{flex:1}
+.ttl{padding:6px 18px 0}.ttl h3{margin:4px 0 0;font:600 24px/1.15 ui-serif,"New York",Georgia,serif}.ttl .meta{font-size:12.5px;color:var(--mute);margin-top:3px}
+.kv{display:grid;grid-template-columns:1fr 1fr 1fr;margin:12px 12px 0;border-radius:0;background:var(--card)}
+.kv div{padding:8px 4px;text-align:center;font-size:11px;color:var(--mute);border-right:1px solid var(--line)}.kv div:last-child{border:0}.kv b{display:block;font-size:16px;color:var(--ink);font-weight:600}
+.know{margin:10px 18px 0;padding:0 0 0 16px;font-size:13.5px}.know li{margin-bottom:2px}
+.att{display:flex;gap:6px;margin:0 12px}.th{flex:1;height:64px;border-radius:0;background:var(--card);color:#a59b8e;overflow:hidden;position:relative}.th svg{width:100%;height:100%}.th.sm{height:44px}
+.th small{position:absolute;left:0;right:0;bottom:0;font-size:9.5px;text-align:center;background:#fffd;color:var(--mute);padding:1px}
+.th.more2{flex:none;width:44px;display:grid;place-items:center;font-size:12px;font-weight:600;color:var(--mute)}
+.path{display:flex;margin:12px 18px 0;font-size:11px;font-weight:600}
+.path span{flex:1;padding-top:6px;border-top:3px solid var(--line);color:var(--soft)}.path .d{border-color:var(--leaf);color:var(--mute)}.path .cur{border-color:var(--sun);color:var(--ink)}
+.wh{display:flex;font-size:14px;font-weight:600;gap:7px;align-items:baseline}.wh i{font-style:normal;color:var(--mute);font-weight:500;width:22px;white-space:nowrap;flex:none}.wh .nn{color:var(--mute);font-weight:400;font-size:12px}
+.u{display:flex;font-size:13px;margin:5px 0 0 29px;align-items:baseline}.u.dn{color:var(--soft)}.u .pill{font-size:10.5px}
+.gate{font-size:11.5px;color:var(--mute);margin:5px 0 0 29px}
+.act{position:absolute;left:12px;right:12px;bottom:14px;display:flex;gap:8px}.act .b{padding:11px 6px;border-radius:0;box-shadow:0 6px 18px #6b5a3a2a}
+.dim{position:absolute;inset:0;background:#2a252166}
+.bs{position:absolute;left:0;right:0;bottom:0;background:var(--paper);border-radius:0;padding:10px 16px 20px}
+.grab{width:36px;height:4px;background:#d9cfbf;border-radius:0;margin:0 auto 10px}
+.bs h4{margin:0;font:600 20px ui-serif,"New York",Georgia,serif;display:flex;align-items:baseline}.bs h4 small{margin-left:auto;font:500 13px -apple-system,sans-serif;color:var(--sky)}
+.bs h5{font-size:12px;font-weight:600;color:var(--mute);margin:13px 0 6px}
+.pick{display:flex;flex-wrap:wrap;gap:5px}.pick span{font-size:12.5px;font-weight:500;border:1px solid #ddd4c6;background:#fff;border-radius:0;padding:4px 10px}.pick .on{background:var(--ink);color:#fff;border-color:var(--ink)}.pick .f{background:var(--sunbg);border-color:var(--sun)}
+.prompt{background:#fff;border-radius:0;padding:10px 12px;font-size:13px;line-height:1.45;margin-top:10px}.prompt em{color:var(--mute);font-style:normal}
+.go3{display:flex;align-items:center;gap:11px;padding:9px 12px;border-bottom:1px solid var(--line)}.go3:last-child{border:0}
+.go3 .ic{width:30px;height:30px;border-radius:0;background:var(--paper);display:grid;place-items:center;font-size:14px;flex:none}.go3.pri .ic{background:var(--sun)}
+.go3 b{font-size:14px;font-weight:600;display:block}.go3 small{font-size:12px;color:var(--mute)}.go3 .ar{margin-left:auto;color:var(--soft)}
+.lnk{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}.lnk span{font-size:12.5px;color:var(--sky);background:#fff;border-radius:0;padding:4px 10px}
+.fig{width:1230px;background:var(--paper);border-radius:0;padding:24px 26px;box-shadow:0 12px 40px #6b5a3a22}
+.fig h3{margin:0 0 4px;font:600 22px ui-serif,"New York",Georgia,serif}.fig .lede{font-size:13.5px;color:var(--mute);margin-bottom:16px}
+.flow{display:flex;align-items:stretch}
+.stg{flex:1;border-radius:0;background:#fff;padding:12px}
+.stg b{font:600 17px ui-serif,"New York",Georgia,serif;display:block}.stg small{display:block;font-size:11.5px;color:var(--mute);margin-top:2px}.stg i{display:block;font-style:normal;font-size:12px;margin-top:7px}
+.dec{width:92px;flex:none;display:flex;flex-direction:column;justify-content:center;text-align:center;font-size:11.5px;font-weight:600;padding:0 6px}
+.dec:before{content:"";display:block;border-top:3px solid var(--sun);margin-bottom:6px;border-radius:0}
+.lv{display:flex;gap:16px;align-items:stretch;margin-bottom:10px}
+.lab2{width:150px;flex:none;font-size:11.5px;color:var(--mute);padding-top:10px}.lab2 b{display:block;font:600 16px ui-serif,"New York",Georgia,serif;color:var(--ink)}
+.bx{flex:1;border-radius:0;padding:10px 12px;background:#fff;font-weight:600;font-size:13.5px}
+.bx small{display:block;font-weight:400;font-size:11.5px;color:var(--mute);margin-top:2px}.bx.dn{opacity:.5}.bx.ah{background:transparent;border:1.5px dashed #d9cfbf;box-shadow:none;opacity:.8}
+.pin{display:inline-block;margin-top:7px;background:var(--sunbg);border-radius:0;font-size:11.5px;font-weight:600;padding:3px 8px;color:#5c4600}
+
+/* strong lines, sharp corners */
+:root{--line:#2a2521}
+.grp,.kv,.th,.prompt,.stg,.bx{border:1.5px solid var(--ink)}
+.row,.ln,.it,.go3{border-bottom:1px solid var(--ink)}
+.kv div{border-right:1px solid var(--ink)}
+.hd{border-bottom:3px solid var(--ink);padding-bottom:10px}
+.hd h1{font-weight:700}
+h2{color:var(--ink);font-weight:700;text-transform:none}h2 span:last-child{color:var(--mute)}
+.b{border:1.5px solid var(--ink)}.b.rec{box-shadow:inset 0 -4px 0 var(--sun)}
+.pill{border:1px solid currentColor;padding:1px 6px;background:transparent;color:var(--mute)}.pill.you{background:var(--sun);color:var(--ink);border-color:var(--ink)}.pill.go{background:transparent;color:#1f7350}.pill.stall{background:var(--clay);color:#fff;border-color:var(--clay)}
+.trk u{height:6px;background:#e4dccd}.trk{gap:2px}
+.v{border:1.5px solid transparent}.v.on{border-color:var(--ink)}
+.pick span{border:1.5px solid var(--ink)}.pick .f{background:var(--sun);border-color:var(--ink)}
+.tabs{border-top:2px solid var(--ink);background:var(--paper)}.tabs span+span{border-left:1px solid var(--ink)}.tabs .on{background:var(--ink);color:#fff}.tabs span{color:var(--mute)}
+.cnt{border:1px solid var(--ink)}
+.path span{border-top-width:4px;border-color:#e4dccd}
+.bs{border-top:2px solid var(--ink)}.grab{background:var(--ink);height:3px}
+.plus{border-radius:0}
+.lnk span{border:1px solid var(--sky)}
+.go3 .ic{border:1px solid var(--ink)}
+.act .b{box-shadow:4px 4px 0 var(--ink)}.act .b.a{box-shadow:4px 4px 0 var(--sun)}
+.fig{border:2px solid var(--ink);box-shadow:none}
+.bx.ah{border:1.5px dashed var(--ink)}
+.dec:before{border-top:4px solid var(--sun)}
+.pin{border:1px solid var(--ink);background:var(--sun);color:var(--ink)}
+.th small{border-top:1px solid var(--ink);background:var(--paper)}
+</style>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="dg" viewBox="0 0 120 60"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="8" y="20" width="26" height="20" rx="4"/><rect x="47" y="8" width="26" height="18" rx="4"/><rect x="47" y="34" width="26" height="18" rx="4"/><rect x="86" y="20" width="26" height="20" rx="4"/><path d="M34 27 L47 18 M34 33 L47 42 M73 17 L86 27 M73 43 L86 33"/></g></symbol>
+<symbol id="ph" viewBox="0 0 120 60"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="44" y="4" width="32" height="52" rx="5"/><path d="M50 14h20M50 22h14M50 30h20M50 38h10"/><rect x="50" y="44" width="20" height="6" rx="3" fill="currentColor" stroke="none"/></g></symbol>
+<symbol id="ph2" viewBox="0 0 120 60"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="44" y="4" width="32" height="52" rx="5"/><rect x="50" y="11" width="20" height="14" rx="2"/><path d="M50 32h20M50 39h14M50 46h17"/></g></symbol>
+<symbol id="tb" viewBox="0 0 120 60"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="14" y="8" width="92" height="44" rx="4"/><path d="M14 20h92M14 31h92M14 42h92M46 8v44M78 8v44"/></g></symbol>
+<symbol id="wv" viewBox="0 0 120 60"><g fill="currentColor"><rect x="12" y="12" width="30" height="8" rx="4"/><rect x="46" y="12" width="20" height="8" rx="4"/><rect x="24" y="27" width="44" height="8" rx="4" opacity=".7"/><rect x="72" y="27" width="22" height="8" rx="4" opacity=".7"/><rect x="60" y="42" width="48" height="8" rx="4" opacity=".4"/></g></symbol>
+<symbol id="sheetA" viewBox="0 0 150 108"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="48" y="6" width="54" height="96" rx="8"/><path d="M48 44h54" stroke-dasharray="3 3"/><rect x="54" y="50" width="42" height="46" rx="5"/><path d="M60 60h30M60 68h22"/><rect x="60" y="78" width="30" height="10" rx="5" fill="currentColor" stroke="none"/></g></symbol>
+<symbol id="sheetB" viewBox="0 0 150 108"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="48" y="6" width="54" height="96" rx="8"/><path d="M48 18h54"/><path d="M56 30h38M56 38h30M56 46h34M56 54h22"/><rect x="56" y="82" width="38" height="10" rx="5" fill="currentColor" stroke="none"/><circle cx="60" cy="68" r="3"/><path d="M68 68h22"/></g></symbol>
+<symbol id="big" viewBox="0 0 360 236"><g fill="none" stroke="currentColor" stroke-width="1.6" font-family="-apple-system,Helvetica" font-size="11"><rect x="18" y="92" width="78" height="52" rx="10"/><rect x="141" y="40" width="78" height="52" rx="10"/><rect x="141" y="144" width="78" height="52" rx="10"/><rect x="264" y="92" width="78" height="52" rx="10" stroke="#2f9e6e"/><path d="M96 108 L141 72 M96 128 L141 164 M219 66 L264 108 M219 170 L264 128"/><g fill="currentColor" stroke="none" text-anchor="middle"><text x="57" y="116" font-weight="700">The page</text><text x="57" y="130" opacity=".6">picks a file</text><text x="180" y="64" font-weight="700">Worker</text><text x="180" y="78" opacity=".6">signs an upload</text><text x="180" y="168" font-weight="700">Record</text><text x="180" y="182" opacity=".6">holds a pointer</text><text x="303" y="116" font-weight="700" fill="#2f9e6e">R2</text><text x="303" y="130" opacity=".6">10 MB a file</text></g></g></symbol>
+</defs></svg>
+
+<div class="sheet">
+<div><div class="phone" id="s1-plans"><div class="hd"><div><h1>Plans</h1><p>26 in all. 9 are moving, 3 wait on you.</p></div><div class="plus">+ Idea</div></div>
+<div class="views"><span class="v on">All<i>26</i></span><span class="v">Mine to move<i>4</i></span><span class="v">This week<i>7</i></span><span class="v">Backlog<i>14</i></span></div>
+<div class="ctl"><span>Filter <b>none</b></span><span>Sort <b>priority</b></span><span>Group <b>status</b></span></div>
+<div class="body">
+<h2><span>Building</span><span>6</span></h2><div class="grp"><div class="row"><div class="rt"><b>iOS app</b><span>shop</span><em class="pill you">Waits on you</em></div><div class="trk"><u class="d"></u><u class="d"></u><u class="d"></u><u class="y"></u><u class=""></u><span>Wave 4 of 5 · Dec 15</span></div></div>
+<div class="row"><div class="rt"><b>Routines listing</b><span>shop</span><em class="pill you">Waits on you</em></div><div class="trk"><u class="d"></u><u class="d"></u><u class="d"></u><span>Built · release</span></div></div>
+<div class="row"><div class="rt"><b>Script cron</b><span>shop</span><em class="pill stall">Nobody on it</em></div><div class="trk"><u class="d"></u><u class="d"></u><u class="s"></u><span>Wave 3 of 3 · 1 day</span></div></div>
+<div class="row"><div class="rt"><b>CI runners</b><span>server</span><em class="pill go">Working</em></div><div class="trk"><u class="d"></u><u class="g"></u><span>Wave 2 of 2</span></div></div>
+<div class="ln"><span class="more">Accounts and Adapters are working too</span></div></div>
+<h2><span>Planned</span><span>1</span></h2><div class="grp"><div class="row"><div class="rt"><b>Attachments</b><span>shop</span><em class="pill you">Plan to agree</em></div><div class="trk"><u class=""></u><u class=""></u><u class=""></u><span>3 waves · 4.8 h</span></div></div></div>
+<h2><span>Proposals</span><span>3</span></h2><div class="grp">
+<div class="ln"><b>Lasso</b><span>website</span><em class="pill you">To decide</em></div>
+<div class="ln"><b>Inbound address for scripts</b><em class="pill go">Being written</em></div>
+</div>
+<h2><span>Backlog</span><span>14</span></h2><div class="grp">
+<div class="ln"><b>Fetch tool for rows</b><span class="r">tools · 3 days</span></div>
+<div class="ln"><span class="more">13 more ideas</span></div></div>
+</div><div class="tabs"><span class="on">Plans</span><span>Inbox <b class="cnt">6</b></span></div></div><div class="cap"><b>1. Plans.</b> Compact rows in grouped lists. Green is progress, yellow is yours, clay is a plan nobody is on.</div></div>
+
+<div><div class="phone" id="s2-view"><div class="hd"><div><h1>Plans</h1><p>26 in all. 9 are moving, 3 wait on you.</p></div><div class="plus">+ Idea</div></div>
+<div class="views"><span class="v on">All<i>26</i></span><span class="v">Mine to move<i>4</i></span><span class="v">This week<i>7</i></span><span class="v">Backlog<i>14</i></span></div>
+<div class="ctl"><span class="set">Filter <b>2 on</b></span><span>Sort <b>last moved</b></span><span>Group <b>initiative</b></span></div>
+<div class="body"><h2><span>Shop on phones</span><span>2</span></h2><div class="grp"><div class="row"><div class="rt"><b>iOS app</b><span>shop</span><em class="pill you">Waits on you</em></div><div class="trk"><u class="d"></u><u class="d"></u><u class="d"></u><u class="y"></u><u class=""></u><span>Wave 4 of 5 · Dec 15</span></div></div></div></div>
+<div class="dim"></div>
+<div class="bs"><div class="grab"></div>
+<h4>View<small>Reset</small></h4>
+<h5>Group by</h5><div class="pick"><span>Status</span><span>Stage</span><span>Project</span><span class="on">Initiative</span><span>Priority</span><span>None</span></div>
+<h5>Sort by</h5><div class="pick"><span>Priority</span><span class="on">Last moved ↓</span><span>Date due</span><span>My minutes waiting</span><span>Age</span><span>Agent hours</span></div>
+<h5>Stage</h5><div class="pick"><span>Idea</span><span>Proposal</span><span class="f">Planned</span><span class="f">Building</span><span>Done</span></div>
+<h5>State</h5><div class="pick"><span>Waits on me</span><span>Working</span><span>Nobody on it</span></div>
+<h5>Project</h5><div class="pick"><span class="f">shop</span><span>tools</span><span>server</span><span>website</span><span>+ 3</span></div>
+<h5>More</h5><div class="pick"><span>Has a date</span><span>Priority 1</span><span>Over its estimate</span><span>Untouched 7 days</span></div>
+<div class="btns" style="margin-top:16px"><span class="b">Save as a view</span><span class="b a">Show 5 plans</span></div>
+</div></div><div class="cap"><b>2. The view sheet.</b> Group, sort and filter on any field of a plan. Save a combination as a view.</div></div>
+
+<div><div class="phone" id="s3-inbox">
+<div class="hd"><div><h1>Inbox</h1><p>Good morning. 15 minutes clears your decisions.</p></div></div>
+<div class="views"><span class="v on">All<i>6</i></span><span class="v">Phone<i>4</i></span><span class="v">Desk<i>1</i></span><span class="v">iPad<i>1</i></span></div>
+<div class="body">
+<h2><span>Decisions</span><span>4</span></h2><div class="grp">
+<div class="it"><div class="lab"><b>Plan</b><span>Attachments</span><span class="m clip">4 pictures · 10 min</span></div><div class="q">Agree the plan and start wave 1?</div>
+<div class="btns"><span class="b a">Review</span><span class="b sm">↗</span></div></div>
+<div class="it"><div class="lab"><b>Question</b><span>iOS app · wave 4</span><span class="m">1 min</span></div><div class="q">Which sign-in sheet ships?</div>
+<div class="btns"><span class="b rec"><span class="mini"><svg><use href="#sheetA"/></svg></span>No cookies</span><span class="b"><span class="mini"><svg><use href="#sheetB"/></svg></span>Full browser</span><span class="b sm">↗</span></div></div>
+<div class="it"><div class="lab"><b>Gate</b><span>Routines listing · release</span><span class="m clip">6 pictures · 1 min</span></div><div class="q">Release to main?</div>
+<div class="btns"><span class="b rec">Release</span><span class="b">Not yet</span><span class="b sm">↗</span></div></div>
+<div class="it"><div class="lab"><b>Proposal</b><span>Lasso</span><span class="m clip">8 pictures · 3 min</span></div><div class="q">Take this on and have it planned?</div>
+<div class="btns"><span class="b a">Review</span><span class="b sm">↗</span></div></div></div>
+<h2><span>Sittings</span><span>2 · 75 min</span></h2><div class="grp">
+<div class="it side"><div><div class="lab"><b>iPad</b><span>iOS app · 60 min</span></div><div class="q">7 checks on the iPad</div></div><span class="b a sm">Start</span></div>
+<div class="it side"><div><div class="lab"><b>Desk</b><span>2 plans · 15 min</span></div><div class="q">3 steps at the laptop</div></div><span class="b a sm">Start</span></div></div>
+</div><div class="tabs"><span>Plans</span><span class="on">Inbox <b class="cnt">6</b></span></div></div><div class="cap"><b>3. Inbox.</b> One line of context, one question, buttons. Pictures are a count here and a thumbnail on a button; they open on the detail. The yellow underline is the agent's pick.</div></div>
+
+<div><div class="phone" id="s4-review">
+<div class="back">‹ Inbox<span>1 of 4</span></div>
+<div class="ttl"><div class="lab"><b>Plan</b><span>shop · Shop scripts</span></div><h3>Agree the Attachments plan?</h3></div>
+<div class="body">
+<div class="kv"><div><b>3</b>waves</div><div><b>9</b>units</div><div><b>4.8 h</b>agent time</div></div>
+<ul class="know"><li>Files go to R2, 10 MB each at most.</li><li>Wave 3 changes the record schema.</li><li>Open: may scripts read files?</li></ul>
+<h2><span>To look at</span><span>4</span></h2>
+<div class="att"><div class="th"><svg><use href="#dg"/></svg><small>How a file travels</small></div><div class="th"><svg><use href="#wv"/></svg><small>Waves</small></div><div class="th"><svg><use href="#ph2"/></svg><small>Picker</small></div><div class="th"><svg><use href="#tb"/></svg><small>Schema</small></div></div>
+<div class="btns" style="margin:14px 12px 0"><span class="b a">Agree, start wave 1</span><span class="b">Send back</span></div>
+<div class="btns" style="margin:6px 12px 0"><span class="b">Scripts may read files</span><span class="b rec">Not in this plan</span></div>
+<h2><span>Go deeper</span><span></span></h2><div class="grp">
+<div class="go3"><div class="ic">↗</div><div><b>Open in Claude</b><small>A session that starts with this plan</small></div><span class="ar">›</span></div>
+<div class="go3"><div class="ic">⧉</div><div><b>Copy the prompt</b></div><span class="ar">›</span></div>
+<div class="go3"><div class="ic">¶</div><div><b>The plan document</b><small>and its review by another agent</small></div><span class="ar">›</span></div></div>
+</div></div><div class="cap"><b>4. A review.</b> The facts first, then small pictures that open full screen on a tap, then the buttons.</div></div>
+
+<div><div class="phone" id="s5-detail">
+<div class="back">‹ Plans<span>⋯</span></div>
+<div class="ttl"><h3>iOS app</h3><div class="meta">shop · Shop on phones · Priority 1</div></div>
+<div class="body">
+<div class="path"><span class="d">Idea</span><span class="d">Proposal</span><span class="d">Plan</span><span class="cur">Build</span><span>Done</span></div>
+<div class="kv"><div><b>31 h</b>of 24 h agent time</div><div><b>61 min</b>of yours waiting</div><div><b>Dec 15</b>gate 4 cutoff</div></div>
+<h2><span>In your inbox</span><span>2</span></h2><div class="grp">
+<div class="ln"><b>Which sign-in sheet ships?</b><span class="r">1 min ›</span></div>
+<div class="ln"><b>7 checks on the iPad</b><span class="r">60 min ›</span></div></div>
+<h2><span>Waves</span><span>4 of 5</span></h2><div class="grp">
+<div class="row"><div class="wh"><i>1–3</i><span>&nbsp;Shell, sign-in, push</span><em class="pill">Gates passed</em></div></div>
+<div class="row"><div class="wh"><i>4</i><span>Device checks</span><span class="nn">4 units · 5 h</span><em class="pill you">Waits on you</em></div>
+<div class="u"><span>Sign-in sheet</span><em class="pill you">Question</em></div>
+<div class="u"><span>iPad checks</span><em class="pill you">Sitting</em></div>
+<div class="u dn"><span>Push on TestFlight</span><em class="pill">Done</em></div>
+<div class="u dn"><span>Store screenshots</span><em class="pill">Done</em></div>
+<div class="gate">Gate 4: merge the wave. Opens at 4 of 4.</div></div>
+<div class="row"><div class="wh"><i>5</i><span>Release</span><span class="nn">2 units · est 2 h</span><em class="pill">Ahead</em></div></div></div>
+<h2><span>Attached</span><span>12</span></h2>
+<div class="att"><div class="th sm"><svg><use href="#ph"/></svg></div><div class="th sm"><svg><use href="#ph2"/></svg></div><div class="th sm"><svg><use href="#dg"/></svg></div><div class="th sm"><svg><use href="#tb"/></svg></div><div class="th sm more2">+8</div></div>
+</div>
+<div class="act"><span class="b a">↗ Open in Claude</span><span class="b">⧉ Copy prompt</span></div>
+</div><div class="cap"><b>5. A plan's detail.</b> Stage, estimates, what waits on you, waves and gates, and everything attached. The only place units show.</div></div>
+
+<div><div class="phone" id="s6-open">
+<div class="back">‹ Plans<span>⋯</span></div>
+<div class="ttl"><h3>iOS app</h3><div class="meta">shop · Shop on phones · Priority 1</div></div>
+<div class="body"><div class="path"><span class="d">Idea</span><span class="d">Proposal</span><span class="d">Plan</span><span class="cur">Build</span><span>Done</span></div></div>
+<div class="dim"></div>
+<div class="bs"><div class="grab"></div>
+<h4>Pick up iOS app<small>Edit</small></h4>
+<div class="prompt">Carry on the iOS app plan in acme/shop. Wave 4, device checks. Two asks are open: the sign-in sheet question and the iPad sitting. <em>Read docs/plans/PLAN-ios-app.md and the Lasso plan shop/ios-app before you start.</em></div>
+<h5>Open in</h5><div class="grp" style="margin:0">
+<div class="go3 pri"><div class="ic">↗</div><div><b>The session that has it</b><small>Mac · on Remote Control · 2 h ago</small></div><span class="ar">›</span></div>
+<div class="go3"><div class="ic">☁</div><div><b>A new session in the cloud</b><small>Prompt filled in, you press send</small></div><span class="ar">›</span></div>
+<div class="go3"><div class="ic">＋</div><div><b>A new session on the Mac</b><small>Started there with this prompt</small></div><span class="ar">›</span></div>
+<div class="go3"><div class="ic">⧉</div><div><b>Copy the prompt</b></div><span class="ar">›</span></div></div>
+<div class="lnk"><span>Plan document</span><span>PR 341</span><span>TestFlight build</span></div>
+</div></div><div class="cap"><b>6. Open in.</b> On every plan and every ask, with a starter prompt the filing agent keeps current.</div></div>
+
+<div class="fig" id="s7-path">
+<h3>How an idea becomes a plan</h3><div class="lede">One record from first thought to done. It gains detail at each stage, and it moves stage only through a decision in your inbox.</div>
+<div class="flow">
+<div class="stg"><b>Idea</b><small>The backlog</small><i>One line, from you or any agent. Drops off after 30 days untouched.</i></div>
+<div class="dec">Worth a write-up?</div>
+<div class="stg"><b>Proposal</b><small>One page, by an agent</small><i>Outcome, why now, rough size, options. A picture of the thing.</i></div>
+<div class="dec">Take it on?</div>
+<div class="stg"><b>Plan</b><small>The plan document</small><i>Waves, gates, units, estimates. Diagrams and mockups attached.</i></div>
+<div class="dec">Agree the plan?</div>
+<div class="stg"><b>Build</b><small>Waves in order</small><i>Questions and sittings reach the inbox. Each wave ends at its gate.</i></div>
+<div class="dec">Each gate, then release?</div>
+<div class="stg"><b>Done</b><small>Or dropped, at any stage</small><i>Leaves the list. The record is kept.</i></div>
+</div></div>
+
+<div class="fig" id="s8-tree">
+<h3>The hierarchy</h3><div class="lede">Three levels of work, and one thing that can hang off any of them. Project, priority and initiative are labels on a plan, not levels.</div>
+<div class="lv"><div class="lab2"><b>Plan</b>One outcome. The only level on the Plans screen.</div>
+<div class="bx">iOS app<small>shop · building · wave 4 of 5</small><span class="pin">Decision on the plan · take it on, agree it, release it</span></div></div>
+<div class="lv"><div class="lab2"><b>Wave</b>A step of the plan. In order. Each ends at a gate.</div>
+<div class="bx dn">Waves 1 to 3<small>gates passed</small></div>
+<div class="bx" style="flex:2.6">Wave 4 · Device checks<small>current</small><span class="pin">Decision on the wave · its gate</span></div>
+<div class="bx ah">Wave 5 · Release<small>ahead</small></div></div>
+<div class="lv"><div class="lab2"><b>Unit</b>One piece of work with one agent. Seen only in a plan's detail.</div>
+<div class="bx dn" style="visibility:hidden"></div>
+<div style="flex:2.6;display:flex;gap:10px">
+<div class="bx">Sign-in sheet<small>waits on you</small><span class="pin">Question</span></div>
+<div class="bx">iPad checks<small>waits on you</small><span class="pin">Sitting step</span></div>
+<div class="bx dn">Push on TestFlight<small>done</small></div>
+<div class="bx dn">Store screenshots<small>done</small></div></div>
+<div class="bx ah" style="visibility:hidden"></div></div>
+</div>
+
+</div>

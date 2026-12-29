@@ -1,0 +1,42 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "lasso",
+  "main": "src/worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  // What is marked "Yours" is all that says whose Lasso this is: fill it in. docs/inbox.md says how to get each value. None
+  // of it is a secret. The secrets are set with `wrangler secret put`: VAPID_PRIVATE_KEY and, if you use them,
+  // GITHUB_READ_TOKEN and GITHUB_WEBHOOK_SECRET.
+  // Yours, only if your sign-in to Cloudflare reaches more than one account: "account_id": "<the account's id>",
+  // Yours: the address, on a domain in that account and behind Cloudflare Access. No workers.dev.
+  "workers_dev": false,
+  "routes": [{ "pattern": "lasso.example.com", "custom_domain": true }],
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/mcp"],
+  },
+  // The one object that holds the store. The class name and migration v1 are forever: deleting either deletes the data.
+  "durable_objects": { "bindings": [{ "name": "LASSO", "class_name": "Lasso" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Lasso"] }],
+  // Attachments.
+  "r2_buckets": [{ "binding": "FILES", "bucket_name": "lasso-files" }],
+  "vars": {
+    // Yours: the Zero Trust team, and the AUD tag of the Access app in front of the address. With no AUD the Worker
+    // refuses every request. Push services are told the team's address as who sends.
+    "ACCESS_TEAM_DOMAIN": "acme.cloudflareaccess.com",
+    "ACCESS_AUD": "",
+    // Yours: the public half of the push keys. The private half is the secret VAPID_PRIVATE_KEY.
+    "VAPID_PUBLIC_KEY": "",
+    // Yours: the projects, in the order the screens list them, each with the repositories whose plans belong to it. One
+    // with none is for work that has no repository. An empty list will do: every plan is then under "No project".
+    "PROJECTS": [
+      { "name": "Widgets", "repos": ["acme/widgets"] },
+      { "name": "Home", "repos": [] },
+    ],
+  },
+  // /api/health answers with this. `pnpm release` replaces it with the commit Workers Builds is building.
+  "define": { "__COMMIT__": "\"dev\"" },
+  "observability": { "enabled": true },
+}

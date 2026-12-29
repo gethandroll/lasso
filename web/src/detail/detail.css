@@ -1,0 +1,378 @@
+/* A plan's detail: compact, ruled, square. Uses the app's variables; nothing here rounds a corner or casts a shadow. */
+.back {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--sky);
+}
+.dt-head {
+  padding: 0 18px 10px;
+  border-bottom: 3px solid var(--line);
+}
+.dt-head h1 {
+  font: 700 26px/1.1 var(--serif);
+  letter-spacing: -0.01em;
+}
+.dt-head p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 8px;
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: var(--mute);
+}
+.dt-path {
+  display: flex;
+  margin: 12px 12px 0;
+  padding: 0;
+  list-style: none;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+}
+.dt-path li {
+  flex: 1;
+  display: flex;
+}
+.dt-path li + li {
+  border-left: 1px solid var(--line);
+}
+.dt-path li button {
+  flex: 1;
+  min-height: 36px;
+  padding: 6px 2px;
+  border: 0;
+  background: transparent;
+  color: var(--mute);
+  font-size: 12px;
+  font-weight: 600;
+}
+.dt-path li[aria-current='step'] button {
+  color: var(--on-fill);
+  font-weight: 700;
+}
+.dt-path li[aria-current='step'][data-stage='idea'] button {
+  color: var(--ink);
+}
+.dt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 12px 0;
+}
+.dt-actions > button {
+  flex: 1 1 120px;
+  font-size: 13px;
+}
+.dt-summary {
+  margin: 12px 18px 0;
+  font: 16px/1.4 var(--serif);
+}
+.dt-pulls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 14px;
+  margin: 0 18px;
+}
+.dt-pulls a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: underline;
+}
+.dt-parked {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 12px 12px 0;
+  padding: 8px 12px;
+  border: 1.5px solid var(--mute);
+  background: var(--card);
+  color: var(--mute);
+  font-size: 12px;
+  font-weight: 700;
+}
+.dt-parked span {
+  color: var(--ink);
+  font-weight: 400;
+}
+.dt-kv {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  margin: 12px 12px 0;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+}
+.dt-kv dt,
+.dt-kv dd {
+  margin: 0;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}
+.dt-kv dt {
+  color: var(--mute);
+}
+.dt-kv dd {
+  text-align: right;
+}
+.dt-kv dt:nth-last-of-type(1),
+.dt-kv dd:nth-last-of-type(1) {
+  border-bottom: 0;
+}
+.dt-over {
+  margin-left: 6px;
+  color: var(--clay);
+  font-weight: 700;
+}
+.dt-text {
+  margin: 8px 18px 0;
+  font-size: 14px;
+}
+.dt-now {
+  margin: 14px 18px 0;
+  font: 19px/1.35 var(--serif);
+  overflow-wrap: anywhere;
+}
+.dt-now small,
+.dt-text small {
+  display: block;
+  margin-top: 3px;
+  font:
+    12.5px/1.4 system-ui,
+    -apple-system,
+    sans-serif;
+  color: var(--mute);
+}
+.dt-said {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 12px 12px 0;
+  padding: 10px 12px;
+  border: 1.5px solid var(--line);
+  background: var(--leafbg);
+  font-size: 13.5px;
+}
+.dt-said > div {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.dt-said button {
+  flex: none;
+}
+main > .unstick {
+  margin: 14px 12px 0;
+}
+.dt-session .dt-open {
+  margin-top: 10px;
+}
+.dt-more {
+  margin-top: 20px;
+}
+.dt-more > summary {
+  margin: 0 12px;
+  padding: 12px;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.dt-text b {
+  font-size: 12px;
+  color: var(--mute);
+}
+.dt-chart {
+  margin: 0 12px;
+  padding: 8px;
+  overflow-x: auto;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+}
+.dt-chart svg {
+  display: block;
+  max-width: none;
+  font-family: system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+}
+.wc-node {
+  cursor: pointer;
+}
+.wc-line {
+  stroke: var(--line);
+  stroke-width: 1.5;
+}
+.wc-box {
+  fill: var(--card);
+  stroke: var(--line);
+  stroke-width: 1.5;
+}
+.wc-box.done {
+  fill: var(--leaf);
+}
+.wc-box.running {
+  fill: var(--sun);
+  stroke-width: 2.5;
+}
+.wc-box.selected {
+  stroke: var(--sky);
+  stroke-width: 3;
+}
+.wc-name {
+  fill: var(--ink);
+  font-size: 11px;
+  font-weight: 600;
+}
+.wc-name.running {
+  fill: var(--on-sun);
+}
+.wc-name.done {
+  fill: var(--on-fill);
+}
+.wc-count {
+  fill: var(--mute);
+  font-size: 9.5px;
+  font-weight: 600;
+}
+.wc-count.running {
+  fill: var(--on-sun-mute);
+}
+.wc-count.done {
+  fill: var(--leafbg);
+}
+.wc-diamond {
+  fill: var(--card);
+  stroke: var(--line);
+  stroke-width: 1.5;
+}
+.wc-gate {
+  fill: var(--mute);
+  font-size: 10px;
+}
+.dt-wave {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.dt-wave:last-child {
+  border-bottom: 0;
+}
+.dt-wave-btn:disabled {
+  color: inherit;
+}
+.dt-wave-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+}
+.dt-wave .name {
+  flex: 1;
+  min-width: 0;
+  font: 600 16px/1.25 var(--serif);
+  overflow-wrap: anywhere;
+}
+.dt-wave .gate {
+  font-size: 12px;
+  color: var(--mute);
+}
+.dt-units {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.dt-unit {
+  display: grid;
+  gap: 3px;
+  padding: 8px 0 8px 12px;
+  border-top: 1px dashed var(--soft);
+  font-size: 13px;
+}
+.dt-unit > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.dt-unit .t {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+}
+.dt-unit .sub {
+  font-size: 12px;
+  color: var(--mute);
+}
+.dt-unit .owes {
+  margin-top: 2px;
+  padding: 4px 8px;
+  background: var(--sunbg);
+  border-left: 3px solid var(--sun);
+  font-size: 12px;
+  color: var(--ink);
+}
+.dt-unit a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: underline;
+}
+.dt-timeline {
+  margin: 0 12px;
+  padding: 0;
+  list-style: none;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+}
+.dt-timeline li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 8px;
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--soft);
+  font-size: 12.5px;
+}
+.dt-timeline li:last-child {
+  border-bottom: 0;
+}
+.dt-timeline time {
+  color: var(--mute);
+  white-space: nowrap;
+}
+.dt-open {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 12px;
+}
+.dt-open > * {
+  flex: 1 1 140px;
+}
+.dt-rules {
+  list-style: none;
+  margin: 0;
+  padding: 0 12px;
+}
+.dt-rules li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+}

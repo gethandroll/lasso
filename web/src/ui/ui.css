@@ -1,0 +1,430 @@
+/* Swipe: 60fps GPU-translated row over a full-width semantic action tray with smooth snap-back. */
+.swipe {
+  position: relative;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+.swipe-tray {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 18px;
+  background: var(--sunbg);
+  color: var(--ink);
+}
+.swipe-tray.dir-right {
+  justify-content: flex-start;
+}
+.swipe-tray.dir-left {
+  justify-content: flex-end;
+}
+.swipe-tray.tone-leaf {
+  background: var(--leaf);
+  color: var(--on-fill);
+}
+.swipe-tray.tone-sky {
+  background: var(--skybg);
+  color: var(--ink);
+}
+.swipe-tray.tone-clay {
+  background: var(--clay);
+  color: var(--on-fill);
+}
+.swipe-tray.tone-sun {
+  background: var(--sun);
+  color: var(--on-sun);
+}
+.swipe-row {
+  position: relative;
+  background: var(--card);
+  touch-action: pan-y;
+  will-change: transform;
+}
+.swipe-row.snap {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.swipe-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+.swipe-ticks {
+  display: inline-flex;
+  gap: 4px;
+}
+.swipe-tick {
+  width: 7px;
+  height: 7px;
+  border: 1.5px solid currentColor;
+  background: transparent;
+}
+.swipe-tick.on {
+  background: currentColor;
+}
+
+/* A sheet lifted above the keyboard keeps to the visible height. */
+.dim > .sheet {
+  max-height: min(92vh, 100%);
+}
+
+/* The bell: a square button holding a drawn bell, filled when notifications are on. */
+.bell {
+  padding: 0;
+  width: 44px;
+}
+.bell svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.bell[aria-pressed='true'] svg {
+  fill: currentColor;
+}
+
+/* What the app says after an act, above the bottom tabs. */
+.toast {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: calc(var(--tabs) + env(safe-area-inset-bottom) + 10px);
+  z-index: 12;
+  max-width: calc(var(--column) - 24px);
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  padding: 8px 8px 8px 12px;
+  background: var(--bar);
+  color: var(--on-bar);
+  border: 2px solid var(--ink);
+  font-size: 13.5px;
+}
+.toast > span {
+  flex: 1 1 180px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.toast a {
+  display: inline-block;
+  padding: 4px 0;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.toast :focus-visible {
+  outline-color: var(--sun);
+}
+.toast button {
+  background: var(--sun);
+  border-color: var(--sun);
+  color: var(--on-sun);
+}
+.toast button.x {
+  width: 44px;
+  padding: 0;
+  background: transparent;
+  border-color: transparent;
+  color: var(--on-bar);
+  font-size: 20px;
+}
+
+/* The row of projects: links, since each is an address of its own. */
+.projects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 10px 12px 0;
+}
+.projects a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1.5px solid transparent;
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.projects a[aria-current] {
+  background: var(--fill);
+  border-color: var(--fill);
+  color: var(--on-fill);
+}
+
+/* Rendered Markdown & Mermaid inside Plan Doc and Ask Review. Sizes inside are in em, so `.reader` scales them all. */
+.md {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.md > :first-child {
+  margin-top: 0;
+}
+.md > :last-child {
+  margin-bottom: 0;
+}
+.md h1,
+.md h2,
+.md h3,
+.md h4 {
+  display: block;
+  margin: 14px 0 6px;
+  font-family: var(--serif);
+  font-weight: 700;
+  color: var(--ink);
+}
+.md h1 {
+  font-size: 1.45em;
+}
+.md h2 {
+  font-size: 1.22em;
+  border-bottom: 1px solid var(--soft);
+  padding-bottom: 3px;
+}
+.md h3 {
+  font-size: 1.08em;
+}
+.md p {
+  margin: 7px 0;
+}
+.md ul,
+.md ol {
+  margin: 6px 0;
+  padding-left: 20px;
+}
+.md li {
+  margin: 3px 0;
+}
+.md blockquote {
+  margin: 8px 0;
+  padding: 6px 10px;
+  border-left: 3px solid var(--sun);
+  background: var(--sunbg);
+}
+.md code {
+  padding: 1px 4px;
+  background: var(--paper);
+  border: 1px solid var(--soft);
+  font-size: 0.88em;
+}
+.md pre {
+  margin: 8px 0;
+  padding: 10px;
+  overflow-x: auto;
+  background: var(--paper);
+  border: 1.5px solid var(--line);
+  font-size: 0.85em;
+  line-height: 1.45;
+}
+.md pre code {
+  font-size: 1em;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+/* A thing to do: a small square box, ticked once it is done. */
+.md input[type='checkbox'] {
+  width: 1.15em;
+  height: 1.15em;
+  padding: 0;
+  font-size: 1em;
+  line-height: 1;
+  text-align: center;
+  vertical-align: middle;
+  opacity: 1;
+}
+.md input:checked {
+  background: var(--fill);
+  border-color: var(--fill);
+}
+.md input:checked::before {
+  content: '✓';
+  display: block;
+  color: var(--on-fill);
+  font-size: 0.85em;
+  font-weight: 700;
+  line-height: 1.1;
+}
+.md a {
+  color: var(--sky);
+  text-decoration: underline;
+}
+.md table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8px 0;
+  font-size: 0.9em;
+  border: 1.5px solid var(--line);
+  background: var(--card);
+}
+.md th,
+.md td {
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.md th {
+  background: var(--paper);
+  font-weight: 700;
+}
+
+/* The full-plan reader: a whole document read on a phone, so larger type and looser lines than the inline preview. */
+.md.reader {
+  font-size: 17px;
+  line-height: 1.65;
+}
+.md.reader h1,
+.md.reader h2,
+.md.reader h3,
+.md.reader h4 {
+  margin: 1.3em 0 0.5em;
+  line-height: 1.25;
+}
+.md.reader p,
+.md.reader ul,
+.md.reader ol {
+  margin: 0.75em 0;
+}
+.md.reader li {
+  margin: 0.35em 0;
+}
+
+/* Editorial Mermaid diagram box. */
+.mermaid-box {
+  margin: 10px 0;
+  padding: 10px;
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  overflow-x: auto;
+}
+.mermaid-box svg {
+  display: block;
+  max-width: none;
+}
+
+/* Living Plan Doc inline card & full-screen reader sheet. */
+.doc-card {
+  margin: 10px 12px 0;
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-left: 4px solid var(--plum);
+}
+.doc-card-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--plumbg);
+  border-bottom: 1px solid var(--line);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.doc-card-hd button {
+  min-height: 32px;
+  padding: 0 10px;
+  font-size: 12px;
+}
+.doc-card-body {
+  padding: 10px 12px;
+  max-height: 220px;
+  overflow: hidden;
+  position: relative;
+}
+.doc-card-body.expanded {
+  max-height: none;
+}
+/* The files of an ask. A box's height is fixed before its picture or film loads, so the answers below it never move. */
+.files {
+  display: grid;
+  gap: 6px;
+  margin-top: 8px;
+}
+section > .files {
+  margin: 0 12px;
+}
+.looks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.look {
+  min-width: 0;
+  margin: 0;
+  border: 1.5px solid var(--line);
+  background: var(--paper);
+}
+.look:only-child {
+  grid-column: 1 / -1;
+}
+.look img,
+.look video {
+  display: block;
+  width: 100%;
+  height: min(240px, 28svh);
+  object-fit: contain;
+}
+/* A picture may be drawn in black on nothing: at night it lies on a light mat, and is told that it does. */
+.look img {
+  background: var(--mat);
+  color-scheme: light;
+}
+.look:only-child img,
+.look:only-child video {
+  height: min(360px, 38svh);
+}
+.look button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.look figcaption {
+  padding: 3px 8px;
+  overflow: hidden;
+  border-top: 1px solid var(--soft);
+  font-size: 11.5px;
+  color: var(--mute);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.files .rows {
+  border: 1.5px solid var(--line);
+}
+.files .go:last-child {
+  border-bottom: 0;
+}
+.files .go > :first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.files .more {
+  min-height: 36px;
+  font-size: 12.5px;
+}
+.lightbox-film video {
+  display: block;
+  width: 100%;
+  max-height: 70svh;
+  margin: 8px 0;
+  border: 1.5px solid var(--line);
+}
+.lightbox-img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 8px auto;
+  border: 1.5px solid var(--line);
+  background: linear-gradient(var(--mat), var(--mat)) var(--card);
+  color-scheme: light;
+}

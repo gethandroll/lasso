@@ -1,0 +1,39 @@
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"name": "lab",
+	"main": "adapters/cloudflare/index.ts",
+	"compatibility_date": "2026-12-01",
+	// `global_fetch_strictly_public`: a row's `web` tool must not reach a zone's origin past its front door.
+	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+	"upload_source_maps": true,
+	"observability": { "enabled": true },
+	// The gateway's key and the GitHub token live here, in the Worker. Neither is
+	// ever passed into a row's container. Anthropic's key is held by the gateway.
+	// CLOUDFLARE_API_KEY is the name Pi reads the gateway's key from: a Cloudflare
+	// token that may only run AI Gateway. LAB_TOKEN is what callers present.
+	"secrets": { "required": ["CLOUDFLARE_API_KEY", "GITHUB_TOKEN", "LAB_TOKEN"] },
+	"containers": [
+		{
+			"class_name": "Lab",
+			"scheduling_policy": "durable_object",
+			"images": { "row": { "dockerfile": "./Dockerfile" } }
+		}
+	],
+	// What is an account's own is not here. `pnpm run release` fills it in from the
+	// lab's settings (README.md, "Settings"), and `wrangler dev` reads it from .dev.vars.
+	"vars": {
+		// The lab's hard monthly cap on model spending, in US dollars. A row whose
+		// budget does not fit is refused.
+		"MONTHLY_CAP_USD": "180",
+		// The AI Gateway every model call goes through.
+		"CLOUDFLARE_ACCOUNT_ID": "",
+		"CLOUDFLARE_GATEWAY_ID": ""
+	},
+	// The record of every row: state, cost, report. See migrations/. Cloudflare refuses
+	// this id, so a `wrangler deploy` that is not a release changes nothing.
+	"d1_databases": [
+		{ "binding": "DB", "database_name": "lab", "database_id": "filled-in-by-a-release", "migrations_dir": "migrations" }
+	],
+	"durable_objects": { "bindings": [{ "name": "LAB", "class_name": "Lab" }] },
+	"migrations": [{ "tag": "v1", "new_sqlite_classes": ["Lab"] }]
+}

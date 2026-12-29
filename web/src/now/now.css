@@ -1,0 +1,152 @@
+/* Now and search: counts, sections of ruled rows, each cut short. Square corners, no shadows. */
+.btn.icon {
+  width: 44px;
+  padding: 0;
+}
+.btn.icon svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+}
+
+/* The four counts, each leading to its section. */
+.counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5px;
+  margin: 10px 12px 0;
+  padding: 1.5px;
+  background: var(--line);
+}
+.counts button {
+  flex: 1 1 64px;
+  min-width: max-content;
+  flex-direction: column;
+  gap: 0;
+  padding: 7px 4px;
+  border: 0;
+  font-size: 12.5px;
+  font-weight: 400;
+}
+.counts button:disabled {
+  color: var(--mute);
+}
+.counts b {
+  font: 700 21px/1.15 var(--serif);
+}
+.counts .clay {
+  background: var(--claybg);
+}
+.counts .sun {
+  background: var(--sunbg);
+}
+
+/* The rest of a list, or the way to it: a line at the foot of its box. */
+.grp > .more {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  justify-content: stretch;
+  gap: 2px 8px;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: left;
+}
+.grp > .more::after {
+  content: '›';
+  grid-area: 1 / 2;
+  color: var(--mute);
+}
+.grp > .more[aria-expanded='true']::after {
+  content: '';
+}
+.grp > .more:last-child {
+  border-bottom: 0;
+}
+.grp > .more small {
+  grid-column: 1 / -1;
+  font-size: 12.5px;
+  font-weight: 400;
+}
+.held {
+  margin: 0;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--line);
+  font-size: 13.5px;
+}
+.held:last-child {
+  border-bottom: 0;
+}
+
+/* A stuck plan, or several stopped by one cause, with what to do about it. */
+.stk {
+  border-bottom: 1px solid var(--line);
+  border-left: 4px solid var(--clay);
+}
+.stk .row.rail-clay {
+  border-bottom: 0;
+  border-left: 0;
+  padding-bottom: 4px;
+}
+.stk .unstick {
+  padding: 6px 12px 12px;
+}
+.one-cause {
+  padding: 10px 12px 4px;
+}
+.one-cause h3 {
+  font: 600 16px/1.25 var(--serif);
+}
+.one-cause p {
+  margin: 3px 0 4px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.one-cause ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.one-cause li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 8px;
+  font-size: 12px;
+  color: var(--mute);
+}
+.one-cause li a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.search {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  padding: 0 18px 12px;
+  border-bottom: 3px solid var(--line);
+}
+.search h1 {
+  font: 700 26px/1.1 var(--serif);
+}
+.search h1 label {
+  display: block;
+  font: inherit;
+  color: inherit;
+}

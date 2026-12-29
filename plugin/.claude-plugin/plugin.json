@@ -1,0 +1,9 @@
+{
+  "name": "lasso",
+  "description": "Runs a swarm of coding agents through one cycle: plan, build, review, merge. One plan the owner agrees to, agents that build side by side on files no other has, and a reviewer that took no part. The lasso skill takes a request and picks the cycle. The solo skill is the light one for a small change, and the rehearse skill has made-up people go through a product before real ones do. As an add-on, its hooks and three skills keep Lasso's inbox, where the owner answers the agents' questions.",
+  "version": "0.37.0",
+  "license": "MIT",
+  "author": {
+    "name": "Coflounder"
+  }
+}

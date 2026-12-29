@@ -1,0 +1,47 @@
+{
+  "name": "lasso",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@10.20.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "wrangler types src/worker/env.d.ts --config $(node scripts/config.mjs) --strict-vars false > /dev/null && tsc && tsc -p web",
+    "lint": "oxlint -c .oxlintrc.jsonc . --deny-warnings && oxfmt --check .",
+    "format": "oxfmt .",
+    "test": "vitest run",
+    "t": "vitest run",
+    "check:look": "node scripts/check-look.mjs",
+    "check:publish": "node --test scripts/publish.test.mjs",
+    "check:pwa": "node scripts/check-pwa.mjs",
+    "check": "pnpm typecheck && pnpm lint && pnpm test && pnpm check:look && pnpm check:names && pnpm check:config && pnpm check:publish && pnpm build && wrangler deploy --config $(node scripts/config.mjs) --dry-run --outdir .wrangler/dry-run",
+    "check:config": "node --test scripts/config.test.mjs",
+    "check:names": "node --test scripts/check-names.test.mjs && node scripts/check-names.mjs",
+    "release": "wrangler deploy --config $(node scripts/config.mjs) --define \"__COMMIT__:\\\"${WORKERS_CI_COMMIT_SHA:-$(git rev-parse HEAD)}\\\"\""
+  },
+  "dependencies": {
+    "@block65/webcrypto-web-push": "2.0.0",
+    "jose": "6.2.19",
+    "marked": "18.4.0",
+    "preact": "11.2.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "1.10.2",
+    "@preact/preset-vite": "2.10.6",
+    "@testing-library/preact": "3.2.6",
+    "@types/node": "26.6.11",
+    "happy-dom": "21.0.4",
+    "oxfmt": "0.81.0",
+    "oxlint": "1.96.0",
+    "typescript": "7.0.2",
+    "vite": "8.4.1",
+    "vite-plugin-pwa": "2.0.0",
+    "vitest": "5.1.2",
+    "workbox-precaching": "7.4.1",
+    "workbox-routing": "7.4.1",
+    "workbox-strategies": "7.4.1",
+    "wrangler": "4.170.0"
+  }
+}
